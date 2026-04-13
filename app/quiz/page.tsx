@@ -10,6 +10,7 @@ export default function TestPage() {
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
   const [err, setErr] = useState<string | null>(null);
+  const [suppressHover, setSuppressHover] = useState(false);
 
   useEffect(() => {
     fetchQuestions().then(setQuestions).catch((e) => setErr(e.message));
@@ -26,6 +27,7 @@ export default function TestPage() {
   const choose = (score: string) => {
     const next = [...answers.slice(0, idx), score];
     setAnswers(next);
+    setSuppressHover(true);
     if (idx + 1 >= total) {
       const mbti = computeMbti(next);
       sessionStorage.setItem("mbti", mbti);
@@ -37,7 +39,10 @@ export default function TestPage() {
   };
 
   return (
-    <main className="min-h-screen px-5 py-10 sm:py-16">
+    <main
+      className="min-h-screen px-5 py-10 sm:py-16"
+      onMouseMove={() => { if (suppressHover) setSuppressHover(false); }}
+    >
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center justify-between text-sm text-slate-500 mb-3">
           <span>질문 {idx + 1} / {total}</span>
@@ -57,8 +62,8 @@ export default function TestPage() {
           <h2 className="text-xl sm:text-2xl font-bold leading-snug">{q.text}</h2>
           <div className="mt-8 grid gap-3">
             <button
-              onClick={() => choose(q.optionA.score)}
-              className="group w-full text-left p-5 rounded-2xl border border-rose-100 bg-white hover:border-brand-400 hover:shadow-soft transition"
+              onClick={(e) => { e.currentTarget.blur(); choose(q.optionA.score); }}
+              className={`group w-full text-left p-5 rounded-2xl border border-rose-100 bg-white focus:outline-none transition ${suppressHover ? "pointer-events-none" : "hover:border-brand-400 hover:shadow-soft"}`}
             >
               <div className="flex items-center gap-3">
                 <span className="w-8 h-8 flex items-center justify-center rounded-full bg-brand-50 text-brand-600 font-bold">A</span>
@@ -66,8 +71,8 @@ export default function TestPage() {
               </div>
             </button>
             <button
-              onClick={() => choose(q.optionB.score)}
-              className="group w-full text-left p-5 rounded-2xl border border-rose-100 bg-white hover:border-brand-400 hover:shadow-soft transition"
+              onClick={(e) => { e.currentTarget.blur(); choose(q.optionB.score); }}
+              className={`group w-full text-left p-5 rounded-2xl border border-rose-100 bg-white focus:outline-none transition ${suppressHover ? "pointer-events-none" : "hover:border-brand-400 hover:shadow-soft"}`}
             >
               <div className="flex items-center gap-3">
                 <span className="w-8 h-8 flex items-center justify-center rounded-full bg-brand-50 text-brand-600 font-bold">B</span>

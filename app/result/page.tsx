@@ -19,7 +19,7 @@ export default function ResultPage() {
 
   useEffect(() => {
     const m = sessionStorage.getItem("mbti");
-    if (!m) { router.replace("/test"); return; }
+    if (!m) { router.replace("/quiz"); return; }
     setMbti(m);
     fetchCompatibility(m).then(setC).catch((e) => setErr(e.message));
   }, [router]);
@@ -68,7 +68,7 @@ export default function ResultPage() {
 
           <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/register" className="btn-primary">프로필 등록하고 매칭 신청하기</Link>
-            <Link href="/test" className="btn-ghost">다시 테스트하기</Link>
+            <Link href="/quiz" className="btn-ghost">다시 테스트하기</Link>
           </div>
         </div>
       </div>

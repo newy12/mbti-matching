@@ -19,7 +19,7 @@ export default function Home() {
             궁합이 잘 맞는 이성 유형까지 안내해 드립니다.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row justify-center gap-3">
-            <Link href="/test" className="btn-primary text-lg">
+            <Link href="/quiz" className="btn-primary text-lg">
               테스트 시작하기 →
             </Link>
           </div>
